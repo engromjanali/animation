@@ -61,7 +61,10 @@ class ExplicitAnimationDemo extends StatelessWidget {
       color: Theme.of(context).colorScheme.primary,
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
-        title: Text(title, style: TextStyle(color: Theme.of(context).primaryColor)),
+        title: Text(
+          title,
+          style: TextStyle(color: Theme.of(context).primaryColor),
+        ),
         trailing: const Icon(Icons.arrow_forward_ios),
         onTap: () =>
             Navigator.push(context, MaterialPageRoute(builder: (_) => page)),
@@ -854,13 +857,19 @@ class _PhysicsAnimationDemoState extends State<PhysicsAnimationDemo>
   }
 
   void _runAnimation() {
+    /// mess : weight
+    // বেশি mass ➜ animation ধীরে শুরু হবে
+    // কম mass ➜ animation দ্রুত নড়বে
+    /// বেশি stiffness ➜ দ্রুত টানবে
+    /// গাড়ির shock absorber = damping
+    /// valicity mean first speed, 0 → স্থির অবস্থা থেকে শুরু, >0 → আগে থেকেই নড়তে নড়তে শুরু
     _controller.reset();
     _controller.animateWith(
       SpringSimulation(
-        const SpringDescription(mass: 1, stiffness: 100, damping: 10),
+        const SpringDescription(mass: 100, stiffness: 200, damping: 5),
         0,
         300,
-        0,
+        10,
       ),
     );
   }
