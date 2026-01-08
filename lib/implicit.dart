@@ -1,20 +1,26 @@
 import 'package:flutter/material.dart';
 
 // ===================== Implicit Animation ==========================
-class ImplicitAnimationsDemo extends StatelessWidget {
+class ImplicitAnimationsDemo extends StatefulWidget {
+  const ImplicitAnimationsDemo({super.key});
+
+  @override
+  State<ImplicitAnimationsDemo> createState() => _ImplicitAnimationsDemoState();
+}
+
+class _ImplicitAnimationsDemoState extends State<ImplicitAnimationsDemo> {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Implicit Animations Demo',
-      home: Scaffold(
-        appBar: AppBar(title: Text('Implicit Animations')),
-        body: SingleChildScrollView(child: AnimationColumn()),
-      ),
+    return Scaffold(
+      appBar: AppBar(title: Text('Implicit Animations')),
+      body: SingleChildScrollView(child: AnimationColumn()),
     );
   }
 }
 
 class AnimationColumn extends StatefulWidget {
+  const AnimationColumn({super.key});
+
   @override
   _AnimationColumnState createState() => _AnimationColumnState();
 }
